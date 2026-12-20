@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<meta name="description" content="Portfolio">
+<meta name="theme-color" content="#ece7dc">
+<script>
+/* ============================================================
+   DETAILS: change ONLY this block. Do not touch the code below it.
+
+   Note for ChatGPT or any AI editing this file:
+   - Edit only the values inside DETAILS and reply with only the full
+     DETAILS block, so it can be pasted back over this one.
+   - Keep the same keys, quotes, commas and brackets.
+   - Headings are lists: each item is one short handwritten line
+     (about 18 characters or fewer). Use 1 to 3 lines.
+   - icon can only be: "chat", "pencil", "laptop" or "rocket".
+   - image can be a web link or a file name kept next to this file.
+     Leave it "" to show a coloured placeholder.
+   - Do not invent projects, clients, numbers or links.
+   ============================================================ */
+const DETAILS = {
+  name: "Prince",
+  tabTitle: "Prince | Game developer and web designer",
+  tabDescription: "Prince is a student at Newton School of Technology, Hyderabad, a game developer and a web designer. See projects and get in touch.",
+
+  // First screen
+  hello: "hi, i'm prince",
+  taglineStart: "I make games and websites that feel",
+  taglineItalic: "alive",
+  intro: "Student at Newton School of Technology, Hyderabad. Game developer and web designer.",
+
+  // About
+  aboutHeading: ["Game developer,", "web designer,", "full-time student."],
+  aboutText: "I'm Prince, a student at Newton School of Technology (NST), Hyderabad. I like making things people can play with: 3D games that run in a browser, and websites that are clear and fun to use.",
+  skills: ["Game development", "Web design", "Three.js", "Unity and C#", "React", "JavaScript", "HTML and CSS", "Python"],
+
+  // Process
+  processHeading: ["Listen, draw,", "build, ship."],
+  steps: [
+    { title: "Listen", text: "I start with what people should feel and do.", icon: "chat" },
+    { title: "Draw",   text: "I sketch the level or the page until the idea is clear.", icon: "pencil" },
+    { title: "Build",  text: "The sketch becomes something you can play or click.", icon: "laptop" },
+    { title: "Ship",   text: "It goes live, then I polish the small things.", icon: "rocket" }
+  ],
+
+  // Projects (add or remove as many as you like, keep at least one)
+  workHeading: ["Things I've built."],
+  projects: [
+    { title: "Bharat Racers", text: "A 3D racing game in the browser, on a desert highway from Delhi to Jaipur. Click to play.", link: "bharat-racers.html", image: "images/bharat-racers.jpg" },
+    { title: "DIMORA", text: "Turns a 2D floor plan into a furnished 3D home you can walk through.", link: "https://dimora1.vercel.app", image: "images/dimora.jpg" },
+    { title: "BhoomiWatch", text: "A Smart India Hackathon project that warns early about land acquisition delays.", link: "", image: "images/bhoomiwatch.jpg" },
+    { title: "FitMate", text: "A fitness app for Android, iPhone and web, with home and gym plans.", link: "", image: "images/fitmate.jpg" },
+    { title: "Python in 7 Days", text: "A Hinglish Python course with daily lessons, practice problems and a playground.", link: "https://python-7-days.vercel.app", image: "images/python-7-days.jpg" },
+    { title: "Player One", text: "My earlier portfolio, styled like a game, with a mini-game inside.", link: "https://profolio-tau-blond.vercel.app", image: "images/gamer-portfolio.jpg" },
+    { title: "S&AI Practice Arena", text: "Timed mock tests for Systems and AI students, with instant grading.", link: "", image: "images/practice-arena.svg" },
+    { title: "FitLife", text: "A one-page fitness site with particle animations and a BMI calculator.", link: "", image: "images/fitlife.svg" },
+    { title: "Gaming phone cooler", text: "A hardware prototype that keeps a phone cool during long gaming sessions.", link: "", image: "images/phone-cooler.svg" }
+  ],
+
+  // Contact (leave email as "" to hide it; the button then opens the first social link)
+  contactHeading: ["Got a game", "or a website", "in mind?"],
+  contactButton: "say hi to prince ↗",
+  email: "",
+  socials: [
+    { label: "github", link: "https://github.com/princepahel74-afk" }
+  ]
+};
+/* ===================== END OF DETAILS ===================== */
+</script>
+<script>document.documentElement.className = 'js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#top" id="d-logo"></a>
+  <nav aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#process">Process</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn small" href="#contact">Let's talk ↗</a>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <p class="hand hi" id="d-hello"></p>
+    <h1 id="word"><span>portfolio</span></h1>
+    <div class="intro">
+      <p class="tagline" id="d-tag"></p>
+      <p class="soft" id="d-intro"></p>
+      <p class="row"><a class="btn" href="#work">See my work</a> <a class="btn line" href="#contact">Let's talk ↗</a></p>
+    </div>
+    <p class="hand hint">psst... draw anywhere up here, then scroll and the pen keeps going</p>
+    <button class="hand clear" id="clear" type="button" hidden>wipe the page</button>
+  </section>
+  <section class="wrap" id="about">
+    <p class="label">About me</p>
+    <h2 id="d-about"></h2>
+    <p class="body after" id="d-about-text"></p>
+    <ul class="chips after" id="d-skills"></ul>
+  </section>
+
+  <section class="wrap" id="process">
+    <p class="label">How I build</p>
+    <h2 id="d-process"></h2>
+    <ol class="steps" id="d-steps"></ol>
+  </section>
+  <section class="wrap" id="work">
+    <p class="label">Selected work</p>
+    <h2 id="d-work"></h2>
+    <div class="cards" id="d-cards"></div>
+  </section>
+
+  <section class="end" id="contact">
+    <p class="label">Contact</p>
+    <h2 id="d-contact"></h2>
+    <p><a class="btn" id="hello" href="#contact"></a></p>
+    <p class="hand links" id="d-links"></p>
+    <footer><span id="d-copy"></span><span>scroll back up, the pen rewinds ↑</span></footer>
+  </section>
+</main>
+
+<script>
+/* Puts DETAILS on the page */
+{
+const D = DETAILS, get = id => document.getElementById(id);
+const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const lines = (id, list) => list.forEach(t => get(id).append(make('span', 'ln', t), ' '));
+document.title = D.tabTitle;
+document.querySelector('meta[name=description]').content = D.tabDescription;
+get('d-logo').textContent = D.name.toLowerCase();
+get('d-hello').textContent = D.hello;
+get('d-tag').append(D.taglineStart + ' ', make('em', '', D.taglineItalic), '.');
+get('d-intro').textContent = D.intro;
+lines('d-about', D.aboutHeading); get('d-about-text').textContent = D.aboutText;
+D.skills.forEach(t => get('d-skills').append(make('li', '', t)));
+lines('d-process', D.processHeading);
+D.steps.forEach((s, i) => {
+  const li = make('li'), div = make('div'), h = make('h3'), ic = make('i', 'icon');
+  h.append(make('span', 'ln', s.title)); ic.dataset.icon = ['chat', 'pencil', 'laptop', 'rocket'].includes(s.icon) ? s.icon : 'chat';
+  div.append(h, make('p', 'after', s.text), ic); li.append(make('b', 'num', i + 1), div); get('d-steps').append(li);
+});
+lines('d-work', D.workHeading);
+const PHOTOS = {};
+const THUMBS = [
+ "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%205%22%3E%3Crect%20width%3D%228%22%20height%3D%225%22%20fill%3D%22%23ff5a3c%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%225%22%20r%3D%223%22%20fill%3D%22%23ffc53d%22/%3E%3C/svg%3E",
+ "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%205%22%3E%3Crect%20width%3D%228%22%20height%3D%225%22%20fill%3D%22%231b2b8c%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%225%22%20r%3D%223%22%20fill%3D%22%239fd0ff%22/%3E%3C/svg%3E",
+ "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%205%22%3E%3Crect%20width%3D%228%22%20height%3D%225%22%20fill%3D%22%23ffd75e%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%225%22%20r%3D%223%22%20fill%3D%22%231b2b8c%22/%3E%3C/svg%3E"
+];
+D.projects.forEach((p, i) => {
+  const a = make('a', 'card'), img = make('img');
+  if (p.link) { a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; }
+  img.src = PHOTOS[p.image] || p.image || THUMBS[i % THUMBS.length]; img.alt = '';
+  a.append(img, make('h3', '', p.title), make('p', '', p.text)); get('d-cards').append(a);
+});
+lines('d-contact', D.contactHeading);
+get('hello').textContent = D.contactButton; get('hello').href = D.email ? 'mailto:' + D.email : (D.socials[0] || { link: '#contact' }).link;
+D.socials.forEach(s => { const a = make('a', '', s.label); a.href = s.link; a.target = '_blank'; a.rel = 'noopener'; get('d-links').append(a); });
+if (D.email) { const mail = make('a', '', 'email me'); mail.href = 'mailto:' + D.email; get('d-links').append(mail); }
+get('d-copy').textContent = '© ' + D.name;
+}
+</script>
+<script src="script.js"></script>
+</body>
+</html>
